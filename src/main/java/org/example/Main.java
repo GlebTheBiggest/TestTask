@@ -7,16 +7,22 @@ public class Main {
         int input;
         Scanner scanner = new Scanner(System.in);
         input = scanner.nextInt();
+        boolean printed = false;
         for (int i = 1; i < input; i++) {
             if (i % 3 == 0) {
-                System.out.println("LOW");
-            } else if (i % 5 == 0) {
-                System.out.println("ADVISORY");
+                System.out.print("LOW");
+                printed = true;
             }
-            if (i % 3 == 0 && i % 5 == 0) {
-                System.out.println("LOWADVISORY");
+            if (i % 5 == 0) {
+                System.out.print("ADVISORY");
+                printed = true;
             }
-            System.out.println(i);
+            if (!printed) {
+                System.out.println(i);
+            } else {
+                System.out.println();
+            }
+            printed = false;
         }
     }
 }
