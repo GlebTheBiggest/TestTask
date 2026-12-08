@@ -8,15 +8,15 @@ public class Main {
     }
 
     private static String evaluateMeasurement(int value) {
-        if (value % 3 == 0 && value % 5 == 0) {
-            return "LOWADVISORY";
-        }
+        StringBuilder alert = new StringBuilder();
+
         if (value % 3 == 0) {
-            return "LOW";
+            alert.append("LOW");
         }
         if (value % 5 == 0) {
-            return "ADVISORY";
+            alert.append("ADVISORY");
         }
-        return String.valueOf(value);
+
+        return alert.isEmpty() ? String.valueOf(value) : alert.toString();
     }
 }
