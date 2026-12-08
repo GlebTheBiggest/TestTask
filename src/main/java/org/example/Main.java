@@ -1,19 +1,22 @@
 package org.example;
 
-import java.util.Scanner;
-
 public class Main {
     static void main() {
-        int input;
-        Scanner scanner = new Scanner(System.in);
-        input = scanner.nextInt();
-        DivisibilityRule rule1 = new DivisibilityRule(3, "LOW");
-        DivisibilityRule rule2 = new DivisibilityRule(5, "ADVISORY");
-        DivisibilityRule rule3 = new DivisibilityRule(7, "WARN");
-        AlertEngine engine = new AlertEngine();
-        engine.addToRuleList(rule1);
-        engine.addToRuleList(rule2);
-        engine.addToRuleList(rule3);
-        engine.check(input);
+        for (int i = 1; i <= 20; i++) {
+            System.out.println(evaluateMeasurement(i));
+        }
+    }
+
+    private static String evaluateMeasurement(int value) {
+        if (value % 3 == 0 && value % 5 == 0) {
+            return "LOWADVISORY";
+        }
+        if (value % 3 == 0) {
+            return "LOW";
+        }
+        if (value % 5 == 0) {
+            return "ADVISORY";
+        }
+        return String.valueOf(value);
     }
 }
