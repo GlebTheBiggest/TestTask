@@ -7,22 +7,11 @@ public class Main {
         int input;
         Scanner scanner = new Scanner(System.in);
         input = scanner.nextInt();
-        boolean printed = false;
-        for (int i = 1; i < input; i++) {
-            if (i % 3 == 0) {
-                System.out.print("LOW");
-                printed = true;
-            }
-            if (i % 5 == 0) {
-                System.out.print("ADVISORY");
-                printed = true;
-            }
-            if (!printed) {
-                System.out.println(i);
-            } else {
-                System.out.println();
-            }
-            printed = false;
-        }
+        DivisibilityRule rule1 = new DivisibilityRule(3, "LOW");
+        DivisibilityRule rule2 = new DivisibilityRule(5, "ADVISORY");
+        AlertEngine engine = new AlertEngine();
+        engine.addToRuleList(rule1);
+        engine.addToRuleList(rule2);
+        engine.check(input);
     }
 }
