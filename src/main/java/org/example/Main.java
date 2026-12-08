@@ -1,22 +1,18 @@
 package org.example;
 
+import java.util.List;
+
 public class Main {
     static void main() {
+        List<AlertRule> rules = List.of(
+                new DivisibleByRule(3, "LOW"),
+                new DivisibleByRule(5, "ADVISORY")
+        );
+
+        AlertEngine engine = new AlertEngine(rules);
+
         for (int i = 1; i <= 20; i++) {
-            System.out.println(evaluateMeasurement(i));
+            System.out.println(engine.evaluate(i));
         }
-    }
-
-    private static String evaluateMeasurement(int value) {
-        StringBuilder alert = new StringBuilder();
-
-        if (value % 3 == 0) {
-            alert.append("LOW");
-        }
-        if (value % 5 == 0) {
-            alert.append("ADVISORY");
-        }
-
-        return alert.isEmpty() ? String.valueOf(value) : alert.toString();
     }
 }
